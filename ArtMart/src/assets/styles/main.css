@@ -1,0 +1,13 @@
+/* Main CSS - Consolidated Imports */
+@import './shared/variables.css';
+@import './global.css';
+@import './shared/utilities.css';
+@import './shared/buttons.css';
+@import './shared/auth-buttons.css';
+@import './shared/forms.css';
+@import './shared/cards.css';
+@import './components/header.css';
+@import './components/navigation.css';
+@import './components/user-menu.css';
+@import './responsive.css';
+@import './footer-responsive.css';

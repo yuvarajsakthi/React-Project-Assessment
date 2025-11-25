@@ -1,0 +1,2 @@
+.dashboard-section, .settings-section { padding: 60px 0; }
+.settings-card h4 { border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }

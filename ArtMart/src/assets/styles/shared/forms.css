@@ -1,0 +1,343 @@
+/* Form Components - Shared Styles */
+
+/* Form Group */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: var(--title-color);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Form Inner */
+.form-inner {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.form-inner label {
+  display: block;
+  color: var(--title-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.form-inner input,
+.form-inner textarea,
+.form-inner select {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--white-color);
+  color: var(--title-color);
+  font-family: var(--font-worksans);
+  font-size: 16px;
+  transition: var(--transition-normal);
+}
+
+.form-inner input:focus,
+.form-inner textarea:focus,
+.form-inner select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.form-inner input::placeholder,
+.form-inner textarea::placeholder {
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+/* Form Control */
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: 14px;
+  color: var(--title-color);
+  background: var(--white-color);
+  transition: var(--transition-normal);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger-color);
+}
+
+/* Form Label */
+.form-label {
+  font-weight: 600;
+  color: var(--title-color);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Input Validation States */
+.form-inner input.error {
+  border-color: var(--danger-color);
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.form-inner input.success {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+/* Error Text */
+.error-text {
+  display: block;
+  color: var(--danger-color);
+  font-family: var(--font-worksans);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: linear-gradient(135deg, #fee 0%, #fdd 100%);
+  border-left: 3px solid var(--danger-color);
+  border-radius: var(--border-radius-sm);
+  animation: errorSlideIn 0.3s ease;
+}
+
+@keyframes errorSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Invalid Feedback */
+.invalid-feedback {
+  display: block;
+  color: var(--danger-color);
+  font-size: 0.875rem;
+  margin-top: 5px;
+}
+
+/* OTP Info */
+.otp-info {
+  color: var(--success-color);
+  font-family: var(--font-worksans);
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Custom Checkbox */
+.containerss {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  color: var(--text-color);
+  position: relative;
+  user-select: none;
+  transition: var(--transition-normal);
+  margin: 0;
+}
+
+.containerss:hover {
+  color: var(--title-color);
+}
+
+.containerss input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  height: 20px;
+  width: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px solid #dee2e6;
+  border-radius: var(--border-radius-md);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.containerss:hover .checkmark {
+  border-color: var(--primary-color);
+  background: linear-gradient(135deg, #fff5f2 0%, #ffe8e0 100%);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+}
+
+.containerss input:checked ~ .checkmark {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-primary-color) 100%);
+  border-color: var(--primary-color);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  animation: checkmarkSlide 0.4s ease-in-out;
+}
+
+.containerss input:checked ~ .checkmark:after {
+  display: block;
+}
+
+@keyframes checkmarkSlide {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0) translateY(10px);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1) translateY(0);
+  }
+}
+
+/* Search Input */
+.wp-block-search__inside-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wp-block-search__input {
+  width: 100%;
+  padding: 12px 50px 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  color: var(--text-color);
+  background: var(--white-color);
+  transition: var(--transition-normal);
+}
+
+.wp-block-search__input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.wp-block-search__button {
+  position: absolute;
+  right: 15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.wp-block-search__button svg {
+  fill: var(--text-color);
+  transition: var(--transition-normal);
+}
+
+.wp-block-search__button:hover svg {
+  fill: var(--primary-color);
+}
+
+/* Select Dropdown */
+.order_by {
+  padding: 8px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--white-color);
+  color: var(--text-color);
+  font-size: 14px;
+  min-width: 180px;
+}
+
+.order_by:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* Form Actions */
+.form-actions {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* Responsive Form Adjustments */
+@media (max-width: 575px) {
+  .form-control,
+  .form-inner input,
+  .form-inner textarea,
+  .form-inner select {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  
+  .form-inner input {
+    height: 40px;
+    font-size: 13px;
+  }
+  
+  .form-label {
+    font-size: 14px;
+    margin-bottom: 0.25rem;
+  }
+  
+  .checkmark {
+    height: 16px;
+    width: 16px;
+  }
+  
+  .checkmark:after {
+    left: 4px;
+    top: 0px;
+    width: 4px;
+    height: 9px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+}
+
+/* Dark Mode Support */
+body.dark .form-inner input,
+body.dark .form-inner textarea,
+body.dark .form-inner select,
+body.dark .form-control {
+  background-color: var(--white-color);
+  border-color: var(--border-color);
+  color: var(--title-color);
+}
+
+body.dark .form-inner input:focus,
+body.dark .form-inner textarea:focus,
+body.dark .form-inner select:focus,
+body.dark .form-control:focus {
+  border-color: var(--primary-color);
+}

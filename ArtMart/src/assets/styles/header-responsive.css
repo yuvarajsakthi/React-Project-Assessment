@@ -1,0 +1,52 @@
+/* Header Responsive Styles */
+
+@media (max-width: 1200px) {
+  .tagline-text {
+    font-size: 16px;
+  }
+  
+  .tagline-subtitle {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 991px) {
+  .topbar {
+    display: none;
+  }
+  
+  .header-area {
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-area {
+    padding: 8px 0;
+  }
+  
+  .header-logo .logo-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .header-logo .logo-text {
+    font-size: 16px;
+  }
+  
+  .user-info {
+    display: none;
+  }
+  
+  .logout-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  .theme-toggle-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+}

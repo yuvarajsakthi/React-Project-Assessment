@@ -1,0 +1,120 @@
+/* Header Component Styles */
+.header-area {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--white-color);
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--transition-normal);
+}
+
+.topbar {
+  background: var(--section-bg-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 0;
+}
+
+.topbar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-logo .logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.brand-tagline {
+  flex: 1;
+  text-align: center;
+}
+
+.tagline-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--title-color);
+  margin: 0;
+}
+
+.tagline-subtitle {
+  font-size: 12px;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--title-color);
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logout-btn {
+  padding: 6px 12px;
+  background: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.logout-btn:hover {
+  background: var(--dark-primary-color);
+  transform: translateY(-1px);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .tagline-text { font-size: 16px; }
+  .tagline-subtitle { font-size: 11px; }
+}
+
+@media (max-width: 991px) {
+  .topbar { display: none; }
+  .header-area { padding: 10px 0; }
+}
+
+@media (max-width: 767px) {
+  .header-area { padding: 8px 0; }
+  .header-logo .logo-text { font-size: 18px; }
+}
+
+@media (max-width: 575px) {
+  .header-logo .logo-text { font-size: 16px; }
+  .user-info { display: none; }
+  .logout-btn { padding: 6px 10px; font-size: 12px; }
+  .theme-toggle-btn { width: 35px; height: 35px; font-size: 16px; }
+}

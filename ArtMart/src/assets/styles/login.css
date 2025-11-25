@@ -1,0 +1,562 @@
+/* Login Page Styles - Full Window Layout */
+
+.main-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.breadcrumb-section2 {
+  background: linear-gradient(135deg, var(--primary-color) 0%, rgba(23, 23, 23, 0.8) 100%);
+  padding: 60px 0 40px;
+  position: relative;
+}
+
+.breadcrumb-section2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('../img/artistic-main.webp') center/cover;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.top-content ul {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top-content ul li {
+  color: var(--white-color);
+  font-family: var(--font-worksans);
+  font-size: 16px;
+  font-weight: 400;
+  position: relative;
+}
+
+.top-content ul li:not(:last-child)::after {
+  content: '/';
+  margin-left: 15px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.top-content ul li.active {
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+.top-content ul li a {
+  color: var(--white-color);
+  transition: color 0.3s ease;
+}
+
+.top-content ul li a:hover {
+  color: #ff6b35;
+}
+
+.top-content ul li svg {
+  width: 16px;
+  height: 16px;
+}
+
+.login-section {
+  flex: 1;
+  padding: 80px 0 120px;
+  background-color: var(--section-bg-color);
+  min-height: calc(100vh - 200px);
+}
+
+.login-form-wrapper {
+  background-color: var(--white-color);
+  border-radius: 12px;
+  padding: 50px 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.form-title h3 {
+  color: var(--title-color);
+  font-family: var(--font-playfair);
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.form-title p {
+  color: var(--text-color);
+  font-family: var(--font-worksans);
+  font-size: 16px;
+  margin: 0;
+}
+
+.form-title p a {
+  color: #ff6b35;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.form-title p a:hover {
+  color: var(--primary-color);
+}
+
+/* Login Method Toggle */
+.login-method-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background-color: var(--section-bg-color);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.method-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.method-btn.active {
+  background-color: var(--white-color);
+  color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.method-btn:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Error Message */
+.error-message {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  color: #c33;
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error-message i {
+  font-size: 16px;
+}
+
+/* Success Message */
+.success-message {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  color: #155724;
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.success-message i {
+  font-size: 16px;
+}
+
+/* Back to Login */
+.back-to-login {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.back-to-login a {
+  color: var(--text-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease;
+}
+
+.back-to-login a:hover {
+  color: #ff6b35;
+}
+
+/* Register Tabs */
+.register-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background-color: var(--section-bg-color);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background-color: var(--white-color);
+  color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tab-btn:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Simple Nav Tabs for Register */
+.nav-tabs {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 30px;
+}
+
+.nav-tabs .nav-item {
+  margin-bottom: -1px;
+}
+
+.nav-tabs .nav-link {
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--text-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+}
+
+.nav-tabs .nav-link.active {
+  color: #ff6b35;
+  border-color: var(--border-color) var(--border-color) var(--white-color);
+  background-color: var(--white-color);
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  color: #ff6b35;
+}
+
+/* Login-specific Form Styles */
+.form-inner label .text-color {
+  display: inline;
+  white-space: nowrap;
+}
+
+.form-inner label {
+  white-space: nowrap;
+}
+
+/* Password Toggle Icon */
+.form-inner .bi-eye,
+.form-inner .bi-eye-slash {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.form-inner .bi-eye:hover,
+.form-inner .bi-eye-slash:hover {
+  color: var(--primary-color);
+  background: rgba(255, 107, 53, 0.1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+
+/* Form Agreement */
+.form-agreement {
+  align-items: center;
+  gap: 15px;
+}
+
+/* Login-specific checkbox overrides */
+.containerss {
+  display: flex !important;
+  width: auto;
+}
+
+.containerss .text {
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.containerss:hover .text {
+  color: var(--title-color);
+}
+
+.containerss input:checked ~ .text {
+  color: var(--title-color);
+  font-weight: 500;
+}
+
+/* Forgot Password Styling */
+.forgot-pass {
+  position: relative;
+  color: #6c757d;
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, transparent 0%, transparent 100%);
+  overflow: hidden;
+}
+
+.forgot-pass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.forgot-pass:hover::before {
+  left: 100%;
+}
+
+.forgot-pass:hover {
+  color: #ff6b35;
+  background: linear-gradient(135deg, #fff5f2 0%, #ffe8e0 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+}
+
+.forgot-pass::after {
+  content: '🔑';
+  margin-left: 6px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.forgot-pass:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Resend OTP and Change Method Buttons */
+.resend-otp-btn,
+.change-method-btn {
+  background: none;
+  border: none;
+  color: #ff6b35;
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.resend-otp-btn:hover,
+.change-method-btn:hover {
+  color: var(--primary-color);
+}
+
+.resend-otp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Enhanced Visual Effects */
+.form-inner {
+  position: relative;
+  overflow: visible;
+}
+
+.form-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, transparent 100%);
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.form-inner:focus-within::before {
+  opacity: 1;
+}
+
+/* Pulse animation for active checkboxes */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+  }
+}
+
+.containerss input:checked ~ .checkmark {
+  animation: pulse 1.5s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-section {
+    padding: 60px 0 80px;
+    min-height: calc(100vh - 150px);
+  }
+  
+  .login-form-wrapper {
+    padding: 30px 20px;
+    max-width: 100%;
+    margin: 0 15px;
+  }
+  
+  .form-title h3 {
+    font-size: 28px;
+  }
+  
+  .login-method-toggle {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .method-btn {
+    padding: 10px 15px;
+  }
+  
+  .form-agreement {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .containerss {
+    gap: 10px;
+  }
+  
+  .checkmark {
+    height: 18px;
+    width: 18px;
+  }
+  
+  .checkmark:after {
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+  }
+  
+  .forgot-pass {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 576px) {
+  .breadcrumb-section2 {
+    padding: 40px 0 30px;
+  }
+  
+  .login-section {
+    padding: 40px 0 60px;
+    min-height: calc(100vh - 120px);
+  }
+  
+  .login-form-wrapper {
+    padding: 25px 15px;
+    margin: 0 10px;
+  }
+  
+  .form-title h3 {
+    font-size: 24px;
+  }
+  
+  .containerss {
+    gap: 8px;
+    font-size: 13px;
+  }
+  
+  .checkmark {
+    height: 16px;
+    width: 16px;
+  }
+  
+  .checkmark:after {
+    left: 4px;
+    top: 0px;
+    width: 4px;
+    height: 9px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+  
+  .forgot-pass {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  
+  .forgot-pass::after {
+    margin-left: 4px;
+  }
+}
+
+/* Login-specific button styles */
+.btn-text {
+  transition: opacity 0.3s ease;
+}
+
+/* Dark Mode Support */
+body.dark .login-form-wrapper {
+  background-color: var(--white-color);
+  border-color: var(--border-color);
+}

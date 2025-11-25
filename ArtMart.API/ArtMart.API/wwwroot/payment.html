@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtMart Payment Gateway</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .payment-container { background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); padding: 40px; max-width: 500px; width: 90%; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .logo { font-size: 32px; font-weight: bold; color: #667eea; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 16px; }
+        .amount-section { background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 25px; border-radius: 15px; text-align: center; margin: 25px 0; }
+        .amount { font-size: 36px; font-weight: bold; margin: 10px 0; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .form-control { width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: all 0.3s; }
+        .form-control:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .payment-method { padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .payment-method:hover, .payment-method.active { border-color: #667eea; background: #f8f9ff; }
+        .payment-method .icon { font-size: 24px; margin-bottom: 8px; }
+        .payment-method .name { font-weight: 600; color: #333; }
+        .pay-button { width: 100%; background: linear-gradient(135deg, #28a745, #20c997); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s; margin-top: 20px; }
+        .pay-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3); }
+        .pay-button:disabled { background: #6c757d; cursor: not-allowed; transform: none; }
+        .security-info { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; font-size: 14px; color: #666; }
+        .loading { display: none; text-align: center; padding: 20px; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .success { background: #d4edda; color: #155724; padding: 20px; border-radius: 10px; text-align: center; display: none; }
+        .error { background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; text-align: center; display: none; }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="header">
+            <div class="logo">🎨 ArtMart Pay</div>
+            <div class="subtitle">Secure Payment Gateway</div>
+        </div>
+
+        <div class="amount-section">
+            <div>Amount to Pay</div>
+            <div class="amount" id="paymentAmount">₹5,000.00</div>
+            <div>Order ID: <span id="orderId">ORDER_20241110_ABC123</span></div>
+        </div>
+
+        <form id="paymentForm">
+            <div class="payment-methods">
+                <div class="payment-method active" data-method="UPI">
+                    <div class="icon">📱</div>
+                    <div class="name">UPI</div>
+                </div>
+                <div class="payment-method" data-method="CARD">
+                    <div class="icon">💳</div>
+                    <div class="name">Card</div>
+                </div>
+            </div>
+
+            <div id="upiSection">
+                <div class="form-group">
+                    <label for="upiId">UPI ID</label>
+                    <input type="text" id="upiId" class="form-control" placeholder="yourname@paytm" required>
+                </div>
+                <div class="form-group">
+                    <label for="upiPin">UPI PIN</label>
+                    <input type="password" id="upiPin" class="form-control" placeholder="Enter 4 or 6 digit PIN" maxlength="6" required>
+                </div>
+            </div>
+
+            <div id="cardSection" style="display: none;">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" class="form-control" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="pay-button" id="payButton">
+                🔒 Pay Securely
+            </button>
+        </form>
+
+        <div class="loading" id="loadingSection">
+            <div class="spinner"></div>
+            <div>Processing your payment...</div>
+            <div style="font-size: 14px; color: #666; margin-top: 10px;">Please do not refresh or close this page</div>
+        </div>
+
+        <div class="success" id="successSection">
+            <div style="font-size: 48px; margin-bottom: 15px;">✅</div>
+            <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Payment Successful!</div>
+            <div>Your payment has been processed successfully.</div>
+            <div style="margin-top: 15px; font-size: 14px;">Transaction ID: <span id="transactionId"></span></div>
+        </div>
+
+        <div class="error" id="errorSection">
+            <div style="font-size: 48px; margin-bottom: 15px;">❌</div>
+            <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Payment Failed</div>
+            <div id="errorMessage">Something went wrong. Please try again.</div>
+            <button onclick="resetForm()" style="margin-top: 15px; padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">Try Again</button>
+        </div>
+
+        <div class="security-info">
+            🔒 Your payment is secured with 256-bit SSL encryption
+        </div>
+    </div>
+
+    <script>
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+                
+                const selectedMethod = this.dataset.method;
+                document.getElementById('upiSection').style.display = selectedMethod === 'UPI' ? 'block' : 'none';
+                document.getElementById('cardSection').style.display = selectedMethod === 'CARD' ? 'block' : 'none';
+            });
+        });
+
+        // Form submission
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const selectedMethod = document.querySelector('.payment-method.active').dataset.method;
+            const orderId = document.getElementById('orderId').textContent;
+            
+            // Show loading
+            document.getElementById('paymentForm').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+            
+            // Simulate payment processing
+            setTimeout(async () => {
+                try {
+                    const paymentData = {
+                        orderId: orderId,
+                        paymentMethod: selectedMethod,
+                        upiId: selectedMethod === 'UPI' ? document.getElementById('upiId').value : '',
+                        pin: selectedMethod === 'UPI' ? document.getElementById('upiPin').value : document.getElementById('cvv').value
+                    };
+                    
+                    // Simulate API call to backend
+                    const response = await fetch('/api/payments/process', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
+                        },
+                        body: JSON.stringify(paymentData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    document.getElementById('loadingSection').style.display = 'none';
+                    
+                    if (result.success && result.data.status === 'SUCCESS') {
+                        document.getElementById('transactionId').textContent = result.data.paymentId;
+                        document.getElementById('successSection').style.display = 'block';
+                        
+                        // Redirect after 3 seconds
+                        setTimeout(() => {
+                            window.location.href = '/dashboard';
+                        }, 3000);
+                    } else {
+                        document.getElementById('errorMessage').textContent = result.data?.failureReason || 'Payment failed. Please try again.';
+                        document.getElementById('errorSection').style.display = 'block';
+                    }
+                } catch (error) {
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('errorMessage').textContent = 'Network error. Please check your connection and try again.';
+                    document.getElementById('errorSection').style.display = 'block';
+                }
+            }, 3000); // 3 second delay to simulate processing
+        });
+
+        function resetForm() {
+            document.getElementById('errorSection').style.display = 'none';
+            document.getElementById('paymentForm').style.display = 'block';
+            document.getElementById('paymentForm').reset();
+        }
+
+        // Auto-format card number
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Auto-format expiry date
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Get URL parameters for order details
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('orderId')) {
+            document.getElementById('orderId').textContent = urlParams.get('orderId');
+        }
+        if (urlParams.get('amount')) {
+            document.getElementById('paymentAmount').textContent = '₹' + parseFloat(urlParams.get('amount')).toLocaleString('en-IN', {minimumFractionDigits: 2});
+        }
+    </script>
+</body>
+</html>

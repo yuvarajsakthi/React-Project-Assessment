@@ -1,0 +1,285 @@
+/* Footer Responsive Styles */
+
+.footer-section {
+  background: #1a1a1a;
+  color: #ffffff;
+  padding: 60px 0 20px;
+  margin-top: auto;
+}
+
+.footer-menu-wrap {
+  margin-bottom: 40px;
+}
+
+.footer-content-area {
+  max-width: 100%;
+}
+
+.footer-logo img {
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.footer-content-area p {
+  color: #b0b0b0;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.social-list {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #333;
+  border-radius: 50%;
+  color: #fff;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-list li a:hover {
+  background: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.social-list li a span {
+  display: none;
+}
+
+.footer-widget {
+  text-align: left;
+}
+
+.widget-title h5 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.widget-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.widget-list li {
+  margin-bottom: 10px;
+}
+
+.widget-list li a {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.widget-list li a:hover {
+  color: var(--primary-color);
+}
+
+.payment-area {
+  text-align: left;
+}
+
+.payment-area h6 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.payment-options img {
+  max-width: 200px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.copyright-area p {
+  color: #b0b0b0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.copyright-area a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.footer-bottom-right ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-bottom-right ul li a {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom-right ul li a:hover {
+  color: var(--primary-color);
+}
+
+/* Desktop Responsive Improvements */
+@media (min-width: 1200px) {
+  .footer-section {
+    padding: 80px 0 30px;
+  }
+  
+  .footer-menu-wrap .row {
+    align-items: flex-start;
+  }
+  
+  .footer-content-area {
+    padding-right: 30px;
+  }
+  
+  .footer-widget {
+    text-align: center;
+  }
+  
+  .payment-area {
+    text-align: right;
+  }
+  
+  .social-list {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .footer-section {
+    padding: 70px 0 25px;
+  }
+  
+  .footer-content-area {
+    padding-right: 20px;
+  }
+  
+  .payment-area {
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .footer-section {
+    padding: 60px 0 20px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .payment-area {
+    text-align: center;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-section {
+    padding: 50px 0 20px;
+  }
+  
+  .footer-menu-wrap .row > div {
+    margin-bottom: 30px;
+  }
+  
+  .footer-widget,
+  .payment-area {
+    text-align: center;
+  }
+  
+  .social-list {
+    justify-content: center;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .footer-bottom-right ul {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .footer-section {
+    padding: 40px 0 15px;
+  }
+  
+  .footer-logo img {
+    max-width: 120px;
+  }
+  
+  .social-list {
+    gap: 10px;
+  }
+  
+  .social-list li a {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+  
+  .widget-title h5 {
+    font-size: 16px;
+  }
+  
+  .payment-options img {
+    max-width: 150px;
+  }
+  
+  .footer-bottom-right ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Dark Mode Support */
+body.dark .footer-section {
+  background: #0a0a0a;
+  border-top: 1px solid #333;
+}
+
+body.dark .social-list li a {
+  background: #2a2a2a;
+}
+
+body.dark .footer-bottom {
+  border-top-color: #2a2a2a;
+}

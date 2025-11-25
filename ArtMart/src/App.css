@@ -1,0 +1,8 @@
+/* Main Styles - Consolidated Import */
+@import './assets/styles/main.css';
+@import './assets/styles/header-responsive.css';
+@import './assets/styles/home.css';
+@import './assets/styles/auction.css';
+@import './assets/styles/login.css';
+@import './assets/styles/dashboard.css';
+@import './assets/styles/notifications.css';

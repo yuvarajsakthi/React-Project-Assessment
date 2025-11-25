@@ -1,0 +1,454 @@
+/* Card Components - Shared Styles */
+
+/* Base Card */
+.card {
+  background: var(--white-color);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Auction Card */
+.auction-card {
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  background: var(--white-color);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.auction-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+}
+
+.auction-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.auction-card-img-wrap .card-img {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+  background: var(--section-bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auction-card-img-wrap .card-img img {
+  transition: var(--transition-slow);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
+
+.auction-card:hover .auction-card-img-wrap .card-img img {
+  transform: scale(1.1);
+}
+
+.auction-card-content {
+  padding: 25px 20px 20px;
+  border: none;
+  background: var(--white-color);
+}
+
+.auction-card-content h6 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--title-color);
+  font-family: var(--font-playfair);
+  line-height: 1.4;
+}
+
+.auction-card-content h6 a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-normal);
+}
+
+.auction-card-content h6 a:hover {
+  color: var(--primary-color);
+}
+
+/* Batch/Status Badge */
+.batch {
+  position: absolute;
+  top: 15px;
+  left: 0;
+}
+
+.batch span {
+  color: var(--dark-white-color);
+  font-family: var(--font-worksans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--danger-color);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  padding: 6px 18px;
+  margin-bottom: 5px;
+}
+
+.batch span.sold-out {
+  background-color: #A9671B;
+}
+
+.batch span.upcoming {
+  background-color: var(--success-color);
+}
+
+.batch span.live {
+  background-color: var(--danger-color);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(223, 33, 33, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(223, 33, 33, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(223, 33, 33, 0);
+  }
+}
+
+/* Wishlist Button */
+.wishlist {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dark-white-color);
+  transition: var(--transition-slow);
+  border: none;
+  cursor: pointer;
+}
+
+.wishlist svg {
+  fill: var(--dark-title-color);
+  transition: var(--transition-slow);
+}
+
+.wishlist:hover {
+  background-color: var(--dark-primary-color);
+}
+
+.wishlist:hover svg {
+  fill: var(--dark-white-color);
+}
+
+.wishlist.active {
+  background-color: var(--primary-color) !important;
+}
+
+.wishlist.active svg {
+  fill: var(--white-color) !important;
+}
+
+/* Countdown Timer */
+.countdown-timer {
+  position: absolute;
+  left: 50%;
+  bottom: -25px;
+  transform: translateX(-50%);
+  width: 282px;
+  height: 60px;
+  border-radius: var(--border-radius-md);
+  line-height: 1;
+  border: 1px solid var(--border-color);
+  padding: 0 15px;
+  background: var(--white-color);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-slow);
+  opacity: 1;
+}
+
+.countdown-timer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.countdown-timer ul li {
+  line-height: 1;
+  color: var(--title-color);
+  text-align: center;
+  font-family: var(--font-worksans);
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+/* Artwork Details List */
+.artwork-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.artwork-details li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+
+.artwork-details li:last-child {
+  border-bottom: none;
+}
+
+.artwork-details .label {
+  color: var(--text-color);
+  font-weight: 400;
+  font-family: var(--font-inter);
+}
+
+.artwork-details .value {
+  color: var(--title-color);
+  font-weight: 600;
+  font-family: var(--font-inter);
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  background: var(--white-color);
+  padding: 2rem;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.testimonial-card h5 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--title-color);
+  margin-bottom: 1rem;
+}
+
+.testimonial-card p {
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+/* Article Card */
+.article-card {
+  background: var(--white-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+}
+
+.article-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.article-content-wrap {
+  padding: 1.5rem;
+}
+
+/* Dashboard Card */
+.dashboard-card {
+  background: var(--white-color);
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  height: 100%;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card .card-icon {
+  font-size: 48px;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.dashboard-card h4 {
+  margin-bottom: 15px;
+  color: var(--title-color);
+}
+
+.dashboard-card p {
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+
+/* Settings Card */
+.settings-card {
+  background: var(--white-color);
+  border-radius: var(--border-radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 30px;
+}
+
+.settings-card h4 {
+  color: var(--title-color);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Bid Card */
+.bid-card {
+  background: var(--white-color);
+  border-radius: var(--border-radius-xl);
+  padding: 25px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition-normal);
+}
+
+.bid-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-badge.winning {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.outbid {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-badge.active {
+  background: var(--success-color);
+  color: white;
+}
+
+.status-badge.inactive {
+  background: var(--secondary-color);
+  color: white;
+}
+
+/* Responsive Card Adjustments */
+@media (max-width: 575px) {
+  .card,
+  .auction-card,
+  .testimonial-card,
+  .article-card {
+    margin-bottom: 1rem;
+  }
+  
+  .card-body,
+  .auction-card-content,
+  .testimonial-card,
+  .article-content-wrap {
+    padding: 0.75rem;
+  }
+  
+  .countdown-timer {
+    width: 290px;
+  }
+  
+  .bid-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .countdown-timer {
+    width: 250px;
+    height: 55px;
+    padding: 0 20px;
+  }
+  
+  .countdown-timer ul {
+    gap: 8px;
+  }
+  
+  .countdown-timer ul li {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 767px) {
+  .countdown-timer {
+    width: 390px;
+  }
+}
+
+/* Dark Mode Support */
+body.dark .card,
+body.dark .auction-card,
+body.dark .testimonial-card,
+body.dark .article-card,
+body.dark .dashboard-card,
+body.dark .settings-card,
+body.dark .bid-card {
+  background: var(--white-color);
+  color: var(--text-color);
+}
+
+body.dark .dashboard-card h4,
+body.dark .settings-card h4 {
+  color: var(--title-color);
+}
